@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnut8nfk4jj5i"]
+
+[ext_resource type="Theme" uid="uid://d34l8affuv3cm" path="res://Assets/Theme.tres" id="1_ljq3q"]
+[ext_resource type="Script" path="res://Player/connection.gd" id="2_edh3o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rs1v4"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.13, 0.13, 0.13, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="Connection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ljq3q")
+script = ExtResource("2_edh3o")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/HBoxContainer"]
+layout_mode = 2
+text = "Server Ip: "
+
+[node name="ServerIP" type="LineEdit" parent="CenterContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_rs1v4")
+placeholder_text = "IP Addresss"
+expand_to_text_length = true
+
+[node name="Connect" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -83.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Connect"
+
+[connection signal="pressed" from="Connect" to="." method="_on_connect_pressed"]

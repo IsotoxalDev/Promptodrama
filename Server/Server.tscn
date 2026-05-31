@@ -1,0 +1,76 @@
+[gd_scene load_steps=4 format=3 uid="uid://crsw75rev0kno"]
+
+[ext_resource type="Theme" uid="uid://d34l8affuv3cm" path="res://Assets/Theme.tres" id="1_epdyn"]
+[ext_resource type="Script" path="res://Server/server.gd" id="2_6xpoc"]
+[ext_resource type="PackedScene" uid="uid://bb0cv03mmqcc8" path="res://ip_set.tscn" id="3_nk8l8"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_epdyn")
+script = ExtResource("2_6xpoc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 128.0
+offset_bottom = 90.0
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "Server IP: "
+
+[node name="IP" type="Label" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="IPBox" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="IPSet" parent="CenterContainer/VBoxContainer/IPBox" instance=ExtResource("3_nk8l8")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Add"
+
+[node name="Update" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "UPDATE"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -362.0
+grow_horizontal = 0
+grow_vertical = 2
+follow_focus = true
+
+[node name="LOG" type="VBoxContainer" parent="ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_add_ip_slot"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Update" to="." method="_on_update_pressed"]

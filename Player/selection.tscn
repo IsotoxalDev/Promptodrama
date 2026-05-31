@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3 uid="uid://cphpsvod4jo3g"]
+
+[ext_resource type="Theme" uid="uid://d34l8affuv3cm" path="res://Assets/Theme.tres" id="1_ybpex"]
+
+[node name="Selection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ybpex")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Labels" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Labels"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "Group: "
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/Labels"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "Team:"
+vertical_alignment = 1
+
+[node name="Options" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Group" type="OptionButton" parent="HBoxContainer/Options"]
+layout_mode = 2
+item_count = 1
+popup/item_0/text = "Group A"
+
+[node name="Team" type="OptionButton" parent="HBoxContainer/Options"]
+layout_mode = 2
+disabled = true
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -243.0
+offset_top = -83.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Start Round"

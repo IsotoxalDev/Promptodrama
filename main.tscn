@@ -1,0 +1,61 @@
+[gd_scene load_steps=3 format=3 uid="uid://bued6hcdvjlkj"]
+
+[ext_resource type="Theme" uid="uid://d34l8affuv3cm" path="res://Assets/Theme.tres" id="1_flmmb"]
+[ext_resource type="Script" path="res://main.gd" id="2_tsphb"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_flmmb")
+script = ExtResource("2_tsphb")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 80
+
+[node name="Label" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Prompt — O — Drama"
+horizontal_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Server" type="Button" parent="VBox/VBox"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Server"
+
+[node name="AI" type="Button" parent="VBox/VBox"]
+visible = false
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "AI
+"
+
+[node name="Player" type="Button" parent="VBox/VBox"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Player"
+
+[connection signal="pressed" from="VBox/VBox/Server" to="." method="_server"]
+[connection signal="pressed" from="VBox/VBox/Player" to="." method="_player"]

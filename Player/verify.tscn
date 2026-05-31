@@ -1,0 +1,92 @@
+[gd_scene load_steps=3 format=3 uid="uid://crrhkmy4lbq8g"]
+
+[ext_resource type="Theme" uid="uid://d34l8affuv3cm" path="res://Assets/Theme.tres" id="1_5bl7c"]
+[ext_resource type="Script" path="res://verify.gd" id="2_qkldh"]
+
+[node name="Verify" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_5bl7c")
+script = ExtResource("2_qkldh")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Prompt" type="Label" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Verify" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -195.0
+offset_top = -83.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Verify"
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -83.0
+offset_right = 195.0
+offset_bottom = -50.0
+grow_vertical = 0
+text = "Back"
+
+[node name="PasswordPopup" type="Window" parent="."]
+position = Vector2i(0, 36)
+size = Vector2i(500, 250)
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PasswordPopup"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="Password" type="LineEdit" parent="PasswordPopup/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+placeholder_text = "Password"
+expand_to_text_length = true
+secret = true
+
+[node name="ERROR" type="Label" parent="PasswordPopup/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0, 0.229333, 1)
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="PasswordPopup/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Confirm"
+
+[connection signal="pressed" from="Verify" to="." method="_on_verify_pressed"]
+[connection signal="pressed" from="PasswordPopup/VBoxContainer/Button" to="." method="_on_button_pressed"]
